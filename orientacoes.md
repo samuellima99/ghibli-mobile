@@ -173,3 +173,5 @@ Esperado: Tales from Earthsea → From Up on Poppy Hill e Earwig and the Witch; 
 Para conferir o toque: `onSelect` muda o `id` da tela. Se a Questão 02 ainda não estiver pronta, o filme não troca, mas os botões **← Anterior** e **Próximo →** mudam.
 
 Dica: primeiro usem `filter` para separar os filmes em uma variável, e depois `map` para mostrar.
+
+"comitei na main perdao kkkkk"
