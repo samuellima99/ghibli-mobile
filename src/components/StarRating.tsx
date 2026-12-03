@@ -9,7 +9,21 @@ const STARS = [1, 2, 3, 4, 5];
 
 // TODO Questão 05
 export default function StarRating({ score }: Props) {
-  return null;
+  const filledStars = Math.round(score / 20);
+
+  return (
+    <View style={styles.row}>
+      {STARS.map((star) => (
+        <Text
+          key={star}
+          style={star <= filledStars ? styles.starFilled : styles.star}
+        >
+          ★
+        </Text>
+      ))}
+      <Text style={styles.score}>{score}%</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
