@@ -3,7 +3,7 @@ import { MOCK_BANNERS, MOCK_FILMS, MOCK_PEOPLE, MOCK_POSTERS } from "./mock";
 
 // true  = uses the data saved in mock.ts (works without internet)
 // false = uses the real Studio Ghibli API
-export const USE_MOCK = true;
+export const USE_MOCK = false;
 
 const BASE_URL = "https://ghibliapi.vercel.app";
 
