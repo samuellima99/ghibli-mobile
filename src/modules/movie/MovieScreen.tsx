@@ -53,9 +53,9 @@ export default function MovieScreen({
       </View>
     );
   }
-
+console.log(id);
   return (
-    <ScrollView style={styles.screen} showsVerticalScrollIndicator={false}>
+   <ScrollView style={styles.screen} showsVerticalScrollIndicator={false} key={id}>
       <Image source={movie.banner} style={styles.banner} />
       <Pressable
         style={styles.backButton}

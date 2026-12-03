@@ -15,7 +15,7 @@ export function useMoviesViewModel() {
     try {
       const data = await fetchMovies();
       setMovies(data);
-        console.log(data);
+      console.log(data);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -25,18 +25,18 @@ export function useMoviesViewModel() {
 
   useEffect(() => {
     load();
-   
   }, []);
 
   const directors = getDirectors(movies);
   const text = search.trim().toLowerCase();
 
   const filteredMovies = movies.filter((movie) => {
+    const matchesText =
+      movie.title.toLowerCase().includes(text) ||
+      movie.romanisedTitle.toLowerCase().includes(text);
 
-    const matchesText = movie.title.toLowerCase().includes(text);
     const matchesDirector = director === "" || movie.director === director;
     return matchesText && matchesDirector;
-
   });
 
   return {

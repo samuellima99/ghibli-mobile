@@ -34,7 +34,7 @@ export function useMovieViewModel(id: string) {
     }
 
     load();
-  }, []);
+  }, [id]);
 
   const index = movies.findIndex((item) => item.id === id);
   const previousMovie = index > 0 ? movies[index - 1] : null;
