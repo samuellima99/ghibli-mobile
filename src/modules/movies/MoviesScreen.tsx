@@ -41,6 +41,7 @@ export default function MoviesScreen({
     return <Loading text="Carregando filmes..." />;
   }
 
+ 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -53,13 +54,15 @@ export default function MoviesScreen({
           {filteredMovies.length === 1 ? "filme" : "filmes"}
         </Text>
       </View>
+     
 
       <TextInput
         style={styles.input}
         placeholder="Buscar pelo título"
         placeholderTextColor={colors.textMuted}
+         onChangeText={setSearch}
         value={search}
-        onChangeText={setSearch}
+       
         autoCorrect={false}
       />
 
@@ -70,12 +73,16 @@ export default function MoviesScreen({
         contentContainerStyle={styles.chipsContent}
         keyboardShouldPersistTaps="handled"
       >
+        
         {["", ...directors].map((item) => (
+           
+         
           <Pressable
             key={item}
             style={[styles.chip, director === item && styles.chipActive]}
             onPress={() => setDirector(item)}
           >
+    
             <Text
               style={[
                 styles.chipText,

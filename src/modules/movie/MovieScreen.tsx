@@ -82,7 +82,7 @@ export default function MovieScreen({
           <Text
             style={[styles.marathonText, inMarathon && styles.marathonTextOn]}
           >
-            {inMarathon ? "✓ Na minha maratona" : "+ Adicionar à maratona"}
+            {inMarathon ? "✓ Na minha maratona" : "+ Adicionar à "}
           </Text>
         </Pressable>
 
