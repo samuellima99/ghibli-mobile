@@ -22,9 +22,18 @@ export function useMovieViewModel(id: string) {
       try {
         const movieData = await fetchMovie(id);
         const charactersData = await fetchCharacters(id);
+        console.log("nomes:",charactersData);
         const moviesData = await fetchMovies();
         setMovie(movieData);
-        setCharacters([...characters, ...charactersData]);
+       setCharacters(
+  charactersData.map((character) => ({
+    name: character.name,
+    id: character.id
+  }))
+);
+
+      
+
         setMovies(moviesData);
       } catch (e) {
         setError((e as Error).message);

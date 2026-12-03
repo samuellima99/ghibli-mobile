@@ -13,7 +13,8 @@ import StarRating from "../../components/StarRating";
 import { formatDuration } from "../../utils";
 import { colors, fonts, radius, TOP_SPACE } from "../../theme";
 import { useMovieViewModel } from "./useMovieViewModel";
-
+import { useState } from "react";
+ 
 type Props = {
   id: string;
   inMarathon: boolean;
@@ -54,6 +55,7 @@ export default function MovieScreen({
     );
   }
 console.log(id);
+
   return (
    <ScrollView style={styles.screen} showsVerticalScrollIndicator={false} key={id}>
       <Image source={movie.banner} style={styles.banner} />
@@ -102,6 +104,7 @@ console.log(id);
           </Text>
         ) : (
           <View style={styles.characters}>
+            
             {characters.map((character) => (
               <View key={character.id} style={styles.character}>
                 <Text style={styles.characterText}>{character.name}</Text>
@@ -109,7 +112,7 @@ console.log(id);
             ))}
           </View>
         )}
-
+   
         <Text style={styles.section}>Do mesmo diretor</Text>
         <DirectorMovies movies={movies} current={movie} onSelect={onSelect} />
 
