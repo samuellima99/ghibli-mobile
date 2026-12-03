@@ -19,12 +19,13 @@ export function useMovieViewModel(id: string) {
       console.log("Carregando filme", id);
       setLoading(true);
       setError(null);
+      setCharacters([]);
       try {
         const movieData = await fetchMovie(id);
         const charactersData = await fetchCharacters(id);
         const moviesData = await fetchMovies();
         setMovie(movieData);
-        setCharacters([...characters, ...charactersData]);
+        setCharacters(charactersData);
         setMovies(moviesData);
       } catch (e) {
         setError((e as Error).message);
@@ -34,7 +35,7 @@ export function useMovieViewModel(id: string) {
     }
 
     load();
-  }, []);
+  }, [id]);
 
   const index = movies.findIndex((item) => item.id === id);
   const previousMovie = index > 0 ? movies[index - 1] : null;

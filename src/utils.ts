@@ -33,5 +33,24 @@ export type MarathonSummary = {
 
 // TODO Questão 04
 export function marathonSummary(items: MarathonItem[]): MarathonSummary {
-  return { totalMinutes: 0, remainingMinutes: 0, percent: 0 };
+  const totalMinutes = items.reduce(
+    (sum, item) => sum + item.movie.runningTime,
+    0
+  );
+
+  const remainingMinutes = items
+    .filter((item) => !item.watched)
+    .reduce((sum, item) => sum + item.movie.runningTime, 0);
+
+  const percent =
+    totalMinutes > 0
+      ? Math.round(((totalMinutes - remainingMinutes) / totalMinutes) * 100)
+      : 0;
+
+  return {
+    totalMinutes,
+    remainingMinutes,
+    percent,
+  };
+
 }

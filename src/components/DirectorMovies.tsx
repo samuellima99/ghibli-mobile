@@ -8,9 +8,35 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
+
 // TODO Questão 06
 export default function DirectorMovies({ movies, current, onSelect }: Props) {
-  return null;
+  const directorMovies = movies.filter(
+    (movie) =>
+      movie.director === current.director && movie.id !== current.id
+  );
+  if (directorMovies.length === 0) {
+    return (
+      <Text style={styles.empty}>
+        Nenhum outro filme de {current.director}.
+      </Text>
+    );
+  }
+  return (
+    <ScrollView horizontal contentContainerStyle={styles.list}>
+      {directorMovies.map((movie) => (
+        <Pressable
+          key={movie.id}
+          style={styles.item}
+          onPress={() => onSelect(movie.id)}
+        >
+          <Image source={movie.poster} style={styles.poster}/>
+          <Text style={styles.title}>{movie.title}</Text>
+          <Text style={styles.year}>{movie.year}</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({

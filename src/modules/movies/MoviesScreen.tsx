@@ -54,6 +54,8 @@ export default function MoviesScreen({
         </Text>
       </View>
 
+
+
       <TextInput
         style={styles.input}
         placeholder="Buscar pelo título"
