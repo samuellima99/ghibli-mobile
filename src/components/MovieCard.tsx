@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   poster: {
     width: "100%",
-    aspectRatio: 2 / 3,
+    height: 270,
     backgroundColor: colors.surfaceSoft,
   },
   info: { gap: 2, padding: 12 },

@@ -63,6 +63,7 @@ export default function MoviesScreen({
         autoCorrect={false}
       />
 
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

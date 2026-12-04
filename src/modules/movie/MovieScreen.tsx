@@ -69,7 +69,7 @@ export default function MovieScreen({
         <View style={styles.top}>
           <Image source={movie.poster} style={styles.poster} />
           <View style={styles.topText}>
-            <Text style={styles.title}>{movie.title}</Text>
+            <Text style={styles.title}>{movie.title} </Text>
             <Text style={styles.original}>{movie.romanisedTitle}</Text>
             <StarRating score={movie.score} />
           </View>

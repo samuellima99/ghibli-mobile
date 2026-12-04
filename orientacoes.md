@@ -82,6 +82,7 @@ Encontrem a causa de cada problema e corrijam.
 
 **b)** A busca só olha o título em inglês (`title`). Ela também deve achar o filme pelo título japonês que aparece embaixo dele no card (`romanisedTitle`).
 
+
 Esperado:
 
 | Busca | Diretor | Resultado |
