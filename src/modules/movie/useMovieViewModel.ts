@@ -24,7 +24,7 @@ export function useMovieViewModel(id: string) {
         const charactersData = await fetchCharacters(id);
         const moviesData = await fetchMovies();
         setMovie(movieData);
-        setCharacters(charactersData);
+        setCharacters([...charactersData]);
         setMovies(moviesData);
       } catch (e) {
         setError((e as Error).message);

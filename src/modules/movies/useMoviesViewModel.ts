@@ -32,7 +32,7 @@ export function useMoviesViewModel() {
   const filteredMovies = movies.filter((movie) => {
     const matchesText =
       movie.title.toLowerCase().includes(text) ||
-      movie.romanisedTitle.toLowerCase().includes(text);
+      movie.romanisedTitle.toLowerCase().includes(text) || movie.title.toLowerCase().includes(text);
     const matchesDirector = director === "" || movie.director === director;
     return matchesText && matchesDirector;
   });
